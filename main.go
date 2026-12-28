@@ -1,19 +1,36 @@
 package main
 
-import "fmt"
+import (
+	"bufio"
+	"fmt"
+	"os"
+	"strconv"
+	"strings"
+)
 
 func main() {
 	var i, harga, jumlahKos int
 	var termurah, termahal int
 	var nomorMurah, nomorMahal int
-	var nama string
-	var selesai bool
+	var nama, teksHarga string
+	var selesai, inputValid bool
+	var err error
+
+	scanner := bufio.NewScanner(os.Stdin)
 
 	fmt.Println("===== CARI KOS TERMURAH DAN TERMAHAL =====")
-	fmt.Print("Masukkan nama Anda (1 kata): ")
-	fmt.Scan(&nama)
+	for nama == "" {
+		fmt.Print("Masukkan nama Anda: ")
+		if !scanner.Scan() {
+			return
+		}
+		nama = strings.TrimSpace(scanner.Text())
+		if nama == "" {
+			fmt.Println("Error: nama tidak boleh kosong. Coba lagi.")
+		}
+	}
 
-	fmt.Println("Halo", nama, "! Masukkan harga sewa kos per bulan (angka saja).")
+	fmt.Println("Halo " + nama + "! Masukkan harga sewa kos per bulan (angka saja).")
 	fmt.Println("Ketik 0 kapan saja untuk keluar.")
 
 	i = 1
@@ -21,13 +38,23 @@ func main() {
 	selesai = false
 
 	for selesai == false {
-		fmt.Print("Harga kos ", i, ": Rp ")
-		fmt.Scan(&harga)
-
-		for harga < 0 {
-			fmt.Println("Error: harga tidak boleh minus. Coba lagi.")
+		inputValid = false
+		for inputValid == false {
 			fmt.Print("Harga kos ", i, ": Rp ")
-			fmt.Scan(&harga)
+			if !scanner.Scan() {
+				harga = 0
+				inputValid = true
+			} else {
+				teksHarga = strings.TrimSpace(scanner.Text())
+				harga, err = strconv.Atoi(teksHarga)
+				if err != nil {
+					fmt.Println("Error: harga harus berupa angka bulat. Coba lagi.")
+				} else if harga < 0 || strings.HasPrefix(teksHarga, "-") {
+					fmt.Println("Error: harga tidak boleh minus. Coba lagi.")
+				} else {
+					inputValid = true
+				}
+			}
 		}
 
 		if harga == 0 {
