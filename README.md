@@ -9,9 +9,3 @@ Tugas Proyek Berpikir Komputasional dan Pengenalan Pemrograman, S1 Teknologi Inf
 Anggota kelompok:
 - Alif Abdillah
 - Sebastiano Van Mora Hasugian
-
-## Cara menjalankan
-
-Pastikan Go sudah terpasang, lalu jalankan di folder ini:
-
-    go run main.go
