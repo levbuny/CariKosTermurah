@@ -7,5 +7,5 @@ Program menampilkan total kos yang dicek, harga termurah, dan harga termahal bes
 Tugas Proyek Berpikir Komputasional dan Pengenalan Pemrograman, S1 Teknologi Informasi, Telkom University.
 
 Anggota kelompok:
-- Alif Abdillah
+- Alif Abdillah 
 - Sebastiano Van Mora Hasugian
